@@ -5,30 +5,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đơn Hàng Dropship Responsive</title>
-    <!-- Tải Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Thiết lập font Inter */
+        /* ... (Giữ nguyên phần Custom CSS của bạn) ... */
         body {
             font-family: 'Inter', sans-serif;
         }
 
-        /* Custom styles cho các nút action */
         .btn-action {
             transition: all 0.2s;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
-        /* Product row layout (Responsive) */
         .product-row {
             display: flex;
             gap: 0.5rem;
-            /* 8px */
             align-items: center;
         }
 
-        /* Đảm bảo các input trong product row chiếm không gian hợp lý trên mobile */
         @media (max-width: 640px) {
 
             .product-row>select,
@@ -36,7 +31,6 @@
                 flex: 1;
             }
 
-            /* Nút xóa X nhỏ hơn */
             .product-row>button {
                 width: 2rem;
                 height: 2rem;
@@ -44,101 +38,106 @@
             }
         }
 
-        /* Ẩn input file mặc định và tạo style cho label */
         .custom-file-upload {
             border: 1px solid #cbd5e1;
-            /* gray-300 */
             display: inline-block;
             padding: 8px 12px;
             cursor: pointer;
             border-radius: 0.5rem;
-            /* rounded-lg */
             background-color: #f3f4f6;
-            /* gray-100 */
             color: #1f2937;
-            /* gray-800 */
             font-size: 0.875rem;
-            /* text-sm */
             font-weight: 500;
-            /* font-medium */
             transition: background-color 0.2s;
         }
 
         .custom-file-upload:hover {
             background-color: #e5e7eb;
-            /* gray-200 */
         }
     </style>
 </head>
 
 <body class="bg-gray-50 min-h-screen p-4 sm:p-8">
 
-    <div class="container max-w-4xl mx-auto bg-white p-6 sm:p-8 rounded-xl shadow-2xl border border-gray-100">
+    <div class="container max-w-4xl mx-auto bg-white p-2 md:p-6 sm:p-8 rounded-xl shadow-2xl border border-gray-100">
 
-        <h2 class="text-3xl font-bold text-center text-blue-700 mb-6 flex items-center justify-center space-x-3">
-            <span>📦</span>
-            <span>Tạo Đơn Hàng Dropship</span>
-        </h2>
-
-        <!-- Thông tin Khách hàng/Đơn hàng chung -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
-            <div>
-                <label for="customer" class="block text-sm font-semibold text-gray-700 mb-1">Số điện thoại:</label>
-                <input type="text" id="customer" placeholder="Nhập SĐT khách hàng (Bắt buộc)"
-                    class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150">
-            </div>
-            <div>
-                <label for="delivery" class="block text-sm font-semibold text-gray-700 mb-1">Nguồn đơn:</label>
-                <select id="delivery"
-                    class="w-full p-3 border border-gray-300 rounded-lg bg-white focus:ring-blue-500 focus:border-blue-500 transition duration-150">
-                    <option value="Shopee">Shopee</option>
-                    <option value="TikTok">TikTok</option>
-                    <option value="Lazada">Lazada</option>
-                    <option value="Khác">Khác</option>
-                </select>
+        <div class="flex justify-between items-center mb-6 border-b pb-4">
+            <h2 class="text-3xl font-bold text-blue-700 flex items-center space-x-3">
+                <span>📦</span>
+                <span>Tạo Đơn Hàng</span>
+            </h2>
+            <div id="auth-status-container">
+                <button id="login-btn"
+                    class="btn-action bg-green-500 text-white font-semibold py-2 px-4 rounded-full hover:bg-green-600"
+                    onclick="showLoginModal()">
+                    🔒 Đăng Nhập
+                </button>
+                <div id="user-info" class="hidden text-right">
+                    <p class="text-sm font-semibold text-gray-700">Xin chào, <span id="current-user-phone"
+                            class="text-blue-600"></span></p>
+                    <a href="#" class="text-xs text-red-500 hover:underline" onclick="logout(); return false;">Đăng
+                        xuất</a>
+                    | <a href="#" class="text-xs text-blue-500 hover:underline"
+                        onclick="showChangePasswordModal(); return false;">Đổi MK</a>
+                </div>
             </div>
         </div>
 
-        <!-- Khu vực File Upload -->
-        <div class="mb-8 p-4 bg-yellow-50 rounded-lg border border-yellow-200">
-            <label for="file-upload" class="block text-sm font-semibold text-gray-700 mb-2">Đính kèm File Mã Vận Đơn
-                (Nếu có):</label>
-            <input type="file" id="shipping-file" accept=".jpg, .jpeg, .png, .pdf, .xls, .xlsx" class="hidden"
-                onchange="displayFileName()">
-            <label for="shipping-file" class="custom-file-upload">
-                Chọn File Mã Vận Đơn
-            </label>
-            <p id="file-name-display" class="mt-2 text-sm text-gray-600 italic truncate"></p>
-            <p class="text-xs text-red-500 mt-1">Lưu ý: File sẽ được chuyển thành Base64 để gửi đi. Giới hạn dung lượng
-                khoảng 1MB.</p>
-        </div>
+        <div id="order-form-content">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                <!-- <div>
+                    <label for="customer" class="block text-sm font-semibold text-gray-700 mb-1">Số điện thoại:</label>
+                    <input type="text" id="customer" placeholder="Nhập SĐT khách hàng (Bắt buộc)"
+                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150">
+                </div> -->
+                <div>
+                    <label for="delivery" class="block text-sm font-semibold text-gray-700 mb-1">Nguồn đơn:</label>
+                    <select id="delivery"
+                        class="w-full p-3 border border-gray-300 rounded-lg bg-white focus:ring-blue-500 focus:border-blue-500 transition duration-150">
+                        <option value="Shopee">Shopee</option>
+                        <option value="TikTok">TikTok</option>
+                        <option value="Lazada">Lazada</option>
+                        <option value="Khác">Khác</option>
+                    </select>
+                </div>
+            </div>
 
-        <!-- Khu vực thêm các Loại Đơn -->
-        <div id="orders">
-            <!-- Order blocks will be appended here -->
-        </div>
+            <div class="mb-8 p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                <label for="file-upload" class="block text-sm font-semibold text-gray-700 mb-2">Đính kèm File Mã Vận Đơn
+                    (Nếu có):</label>
+                <input type="file" id="shipping-file" accept=".jpg, .jpeg, .png, .pdf, .xls, .xlsx" class="hidden"
+                    onchange="displayFileName()">
+                <label for="shipping-file" class="custom-file-upload">
+                    Chọn File Mã Vận Đơn
+                </label>
+                <p id="file-name-display" class="mt-2 text-sm text-gray-600 italic truncate"></p>
+                <p class="text-xs text-red-500 mt-1">Lưu ý: File sẽ được chuyển thành Base64 để gửi đi. Giới hạn dung
+                    lượng
+                    khoảng 10MB.</p>
+            </div>
 
-        <!-- Nút Thêm Loại Đơn -->
-        <div class="flex justify-center mt-6 mb-8">
-            <button
-                class="btn-action bg-green-500 text-white font-semibold py-3 px-6 rounded-full hover:bg-green-600 shadow-md transform hover:scale-105"
-                onclick="addOrder()">
-                ➕ Thêm Loại Đơn (Đơn/Sản phẩm gộp)
-            </button>
-        </div>
+            <div id="orders">
+            </div>
 
-        <!-- Nút Gửi Đơn Chính -->
-        <div class="action-bar text-center pt-6 border-t border-gray-200">
-            <button
-                class="btn-action bg-blue-600 text-white font-bold py-4 px-12 rounded-xl text-xl hover:bg-blue-700 shadow-lg"
-                onclick="prepareAndShowConfirmation()">
-                📤 Gửi Đơn Hàng (Xác nhận)
-            </button>
+            <div class="flex justify-center mt-6 mb-8">
+                <button
+                    class="btn-action bg-green-500 text-white font-semibold py-3 px-6 rounded-full hover:bg-green-600 shadow-md transform hover:scale-105"
+                    onclick="addOrder()">
+                    ➕ Thêm Loại Đơn
+                </button>
+            </div>
+
+            <div class="action-bar text-center pt-6 border-t border-gray-200">
+                <button
+                    class="btn-action bg-blue-600 text-white font-bold py-4 px-12 rounded-xl text-xl hover:bg-blue-700 shadow-lg"
+                    onclick="prepareAndShowConfirmation()">
+                    📤 Gửi Đơn Hàng
+                </button>
+            </div>
         </div>
 
     </div>
 
-    <!-- Custom Message Modal (Thay thế alert) -->
     <div id="custom-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden items-center justify-center p-4 z-50">
         <div class="bg-white p-6 rounded-lg shadow-2xl max-w-sm w-full">
             <h3 id="modal-title" class="text-xl font-bold mb-4 text-gray-800">Thông báo</h3>
@@ -152,14 +151,12 @@
         </div>
     </div>
 
-    <!-- Confirmation Modal (Xác nhận Đơn hàng) -->
     <div id="confirmation-modal"
         class="fixed inset-0 bg-gray-600 bg-opacity-75 hidden items-center justify-center p-4 z-50 overflow-y-auto">
         <div class="bg-white p-6 sm:p-8 rounded-xl shadow-2xl max-w-xl w-full my-8">
             <h3 class="text-2xl font-bold mb-4 text-blue-700 border-b pb-2">Xác Nhận Đơn Hàng</h3>
 
             <div id="confirmation-content" class="text-gray-700 text-sm space-y-4 max-h-[70vh] overflow-y-auto pr-2">
-                <!-- Nội dung xác nhận được chèn vào đây bởi JS -->
             </div>
 
             <div class="flex justify-end space-x-4 mt-6 pt-4 border-t">
@@ -177,12 +174,82 @@
         </div>
     </div>
 
+    <div id="login-modal" class="fixed inset-0 bg-gray-600 bg-opacity-75 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white p-6 rounded-xl shadow-2xl max-w-sm w-full my-8">
+            <h3 class="text-2xl font-bold mb-4 text-green-700 border-b pb-2">Đăng Nhập Hệ Thống</h3>
+
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label for="login-phone" class="block text-sm font-semibold text-gray-700 mb-1">Số điện
+                        thoại:</label>
+                    <input type="text" id="login-phone"
+                        class="w-full p-2 border border-gray-300 rounded-lg focus:ring-green-500" required>
+                </div>
+                <div>
+                    <label for="login-password" class="block text-sm font-semibold text-gray-700 mb-1">Mật khẩu:</label>
+                    <input type="password" id="login-password"
+                        class="w-full p-2 border border-gray-300 rounded-lg focus:ring-green-500" required>
+                </div>
+
+                <button type="submit" id="login-submit-btn"
+                    class="w-full bg-green-500 text-white font-semibold py-2 rounded-lg hover:bg-green-600 transition duration-150">
+                    Đăng Nhập
+                </button>
+            </form>
+
+            <p class="text-center mt-4">
+                <a href="#" class="text-blue-500 text-sm hover:underline"
+                    onclick="closeModal('login-modal'); showChangePasswordModal(); return false;">Đổi Mật Khẩu?</a>
+            </p>
+        </div>
+    </div>
+
+    <div id="change-password-modal"
+        class="fixed inset-0 bg-gray-600 bg-opacity-75 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white p-6 rounded-xl shadow-2xl max-w-sm w-full my-8">
+            <h3 class="text-2xl font-bold mb-4 text-orange-700 border-b pb-2">Đổi Mật Khẩu</h3>
+
+            <form id="change-password-form" class="space-y-4">
+                <div>
+                    <label for="cp-phone" class="block text-sm font-semibold text-gray-700 mb-1">Số điện thoại:</label>
+                    <input type="text" id="cp-phone"
+                        class="w-full p-2 border border-gray-300 rounded-lg focus:ring-orange-500" required>
+                </div>
+                <div>
+                    <label for="cp-old-password" class="block text-sm font-semibold text-gray-700 mb-1">Mật khẩu
+                        cũ:</label>
+                    <input type="password" id="cp-old-password"
+                        class="w-full p-2 border border-gray-300 rounded-lg focus:ring-orange-500" required>
+                </div>
+                <div>
+                    <label for="cp-new-password" class="block text-sm font-semibold text-gray-700 mb-1">Mật khẩu
+                        mới:</label>
+                    <input type="password" id="cp-new-password"
+                        class="w-full p-2 border border-gray-300 rounded-lg focus:ring-orange-500" required>
+                </div>
+                <div>
+                    <label for="cp-confirm-password" class="block text-sm font-semibold text-gray-700 mb-1">Xác nhận MK
+                        mới:</label>
+                    <input type="password" id="cp-confirm-password"
+                        class="w-full p-2 border border-gray-300 rounded-lg focus:ring-orange-500" required>
+                </div>
+
+                <button type="submit" id="cp-submit-btn"
+                    class="w-full bg-orange-500 text-white font-semibold py-2 rounded-lg hover:bg-orange-600 transition duration-150">
+                    Cập Nhật Mật Khẩu
+                </button>
+            </form>
+        </div>
+    </div>
+
 
     <script>
+        // =========================================================
+        // KHỞI TẠO VÀ CẤU HÌNH
+        // =========================================================
+        // THAY THẾ URL NÀY BẰNG WEB APP URL CỦA BẠN
+        const POST_URL = "https://script.google.com/macros/s/AKfycbztTEwJ3D7y7r4MVoDiQ1z0rBthqjeFe3LSB6q36Jw2EOWZpJ4Hyy5DqJds-980_s9A4w/exec";
 
-        const POST_URL = "https://script.google.com/macros/s/AKfycbw-pTSWAVLtJ_Glv7TYvYRqf7Th_dCrmn3Ke1GQ7qPgJ6hx-EsFwutfWMi-rvROh3AlcQ/exec";
-
-        // Danh sách sản phẩm dropdown (Giữ nguyên logic)
         const PRODUCT_LIST = [
             "Bánh X 100g",
             "Bánh X 200g",
@@ -193,10 +260,17 @@
         ];
 
         let orderIndex = 0;
-        let fileBase64 = null; // Biến để lưu trữ file mã vận đơn dưới dạng Base64
-        let fileName = null; // Tên file
+        let fileBase64 = null;
+        let fileName = null;
 
-        // --- HÀM HỖ TRỢ HIỂN THỊ MODAL ---
+        // Trạng thái Đăng nhập
+        let IS_LOGGED_IN = false;
+        let CURRENT_USER = null; // Lưu TÊN người dùng đã đăng nhập
+        let CURRENT_USER_PHONE = null; // Lưu SĐT người dùng đã đăng nhập
+
+        // =========================================================
+        // UTILS (HÀM HỖ TRỢ CHUNG)
+        // =========================================================
 
         function closeModal(id) {
             document.getElementById(id).classList.remove('flex');
@@ -211,9 +285,46 @@
             modal.classList.add('flex');
         }
 
-        // --- HÀM XỬ LÝ FILE UPLOAD ---
+        function productDropdownHTML() {
+            return `
+                <select class="productName p-2 border border-gray-300 rounded-lg bg-white text-gray-700 w-full text-sm">
+                    <option value="">-- Chọn sản phẩm --</option>
+                    ${PRODUCT_LIST.map(p => `<option value="${p}">${p}</option>`).join("")}
+                </select>
+            `;
+        }
 
+        function updateAuthStatus() {
+            const loginBtn = document.getElementById('login-btn');
+            const userInfo = document.getElementById('user-info');
+            const userPhoneSpan = document.getElementById('current-user-phone');
+            const orderContent = document.getElementById('order-form-content');
+
+            if (IS_LOGGED_IN) {
+                loginBtn.classList.add('hidden');
+                userInfo.classList.remove('hidden');
+                userPhoneSpan.textContent = CURRENT_USER;
+                orderContent.classList.remove('hidden');
+            } else {
+                loginBtn.classList.remove('hidden');
+                userInfo.classList.add('hidden');
+                orderContent.classList.add('hidden'); // Ẩn form đặt hàng nếu chưa đăng nhập
+            }
+        }
+
+        function logout() {
+            IS_LOGGED_IN = false;
+            CURRENT_USER = null;
+            CURRENT_USER_PHONE = null;
+            updateAuthStatus();
+            showMessage("Thông báo", "Bạn đã đăng xuất thành công.");
+            // Xóa SĐT khách hàng cũ nếu có
+            document.getElementById('customer').value = '';
+        }
+
+        // --- HÀM XỬ LÝ FILE UPLOAD --- (Giữ nguyên)
         function displayFileName() {
+            // ... (Giữ nguyên logic displayFileName) ...
             const fileInput = document.getElementById('shipping-file');
             const display = document.getElementById('file-name-display');
             fileBase64 = null;
@@ -223,9 +334,9 @@
                 const file = fileInput.files[0];
                 fileName = file.name;
 
-                // Kiểm tra dung lượng file (Giới hạn 1MB)
-                if (file.size > 1024 * 1024 * 1) {
-                    showMessage("Lỗi File", "File quá lớn! Vui lòng chọn file dưới 1MB.");
+                // Kiểm tra dung lượng file (Giới hạn 10MB)
+                if (file.size > 1024 * 1024 * 10) {
+                    showMessage("Lỗi File", "File quá lớn! Vui lòng chọn file dưới 10MB.");
                     fileInput.value = ''; // Xóa file đã chọn
                     display.textContent = '';
                     return;
@@ -252,18 +363,133 @@
         }
 
 
-        // --- HÀM XỬ LÝ GIAO DIỆN ĐƠN HÀNG ---
+        // =========================================================
+        // AUTH LOGIC (Đăng nhập / Đổi mật khẩu)
+        // =========================================================
 
-        function productDropdownHTML() {
-            return `
-                <select class="productName p-2 border border-gray-300 rounded-lg bg-white text-gray-700 flex-grow">
-                    <option value="">-- Chọn sản phẩm --</option>
-                    ${PRODUCT_LIST.map(p => `<option value="${p}">${p}</option>`).join("")}
-                </select>
-            `;
+        function showLoginModal() {
+            document.getElementById('login-phone').value = '';
+            document.getElementById('login-password').value = '';
+            closeModal('change-password-modal'); // Đảm bảo modal khác đóng
+            document.getElementById('login-modal').classList.remove('hidden');
+            document.getElementById('login-modal').classList.add('flex');
         }
 
+        function showChangePasswordModal() {
+            document.getElementById('cp-phone').value = CURRENT_USER_PHONE || '';
+            document.getElementById('cp-old-password').value = '';
+            document.getElementById('cp-new-password').value = '';
+            document.getElementById('cp-confirm-password').value = '';
+            closeModal('login-modal'); // Đảm bảo modal khác đóng
+            document.getElementById('change-password-modal').classList.remove('hidden');
+            document.getElementById('change-password-modal').classList.add('flex');
+        }
+
+        // Xử lý form Đăng nhập
+        document.getElementById('login-form').addEventListener('submit', function (event) {
+            event.preventDefault();
+            const phone = document.getElementById('login-phone').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            if (!phone || !password) return;
+
+            const loginButton = document.getElementById('login-submit-btn');
+            loginButton.innerHTML = 'Đang kiểm tra...';
+            loginButton.disabled = true;
+
+            const dataToSend = {
+                action: "login",
+                phone: phone,
+                password: password
+            };
+
+            fetch(POST_URL, {
+                method: "POST",
+                body: JSON.stringify(dataToSend)
+            })
+                .then(r => r.json())
+                .then(res => {
+                    if (res.status === "success") {
+                        IS_LOGGED_IN = true;
+                        CURRENT_USER = res.name;
+                        CURRENT_USER_PHONE = phone;
+                        updateAuthStatus();
+                        showMessage("Thành công", `Đăng nhập thành công! Chào mừng ${CURRENT_USER}.`);
+                        closeModal('login-modal');
+                    } else {
+                        showMessage("Lỗi Đăng Nhập", res.message);
+                    }
+                })
+                .catch(err => {
+                    console.error("Fetch Error:", err);
+                    showMessage("Lỗi Kết Nối", "Không thể kết nối đến máy chủ xác thực.");
+                })
+                .finally(() => {
+                    loginButton.innerHTML = 'Đăng Nhập';
+                    loginButton.disabled = false;
+                });
+        });
+
+        // Xử lý form Đổi mật khẩu
+        document.getElementById('change-password-form').addEventListener('submit', function (event) {
+            event.preventDefault();
+            const phone = document.getElementById('cp-phone').value.trim();
+            const oldPassword = document.getElementById('cp-old-password').value;
+            const newPassword = document.getElementById('cp-new-password').value;
+            const confirmPassword = document.getElementById('cp-confirm-password').value;
+
+            if (newPassword !== confirmPassword) {
+                showMessage("Lỗi", "Mật khẩu mới và xác nhận mật khẩu không khớp.");
+                return;
+            }
+            if (oldPassword === newPassword) {
+                showMessage("Lỗi", "Mật khẩu mới phải khác mật khẩu cũ.");
+                return;
+            }
+
+            const changeButton = document.getElementById('cp-submit-btn');
+            changeButton.innerHTML = 'Đang cập nhật...';
+            changeButton.disabled = true;
+
+            const dataToSend = {
+                action: "changePassword",
+                phone: phone,
+                oldPassword: oldPassword,
+                newPassword: newPassword
+            };
+
+            fetch(POST_URL, {
+                method: "POST",
+                body: JSON.stringify(dataToSend)
+            })
+                .then(r => r.json())
+                .then(res => {
+                    if (res.status === "success") {
+                        showMessage("Thành công", res.message);
+                        closeModal('change-password-modal');
+                        logout(); // Đăng xuất để yêu cầu đăng nhập lại với MK mới
+                    } else {
+                        showMessage("Lỗi Cập Nhật", res.message);
+                    }
+                })
+                .catch(err => {
+                    console.error("Fetch Error:", err);
+                    showMessage("Lỗi Kết Nối", "Không thể kết nối đến máy chủ.");
+                })
+                .finally(() => {
+                    changeButton.innerHTML = 'Cập Nhật Mật Khẩu';
+                    changeButton.disabled = false;
+                });
+        });
+
+
+        // =========================================================
+        // ORDER LOGIC (Gửi đơn hàng)
+        // =========================================================
+
+        // --- HÀM XỬ LÝ GIAO DIỆN ĐƠN HÀNG --- (Giữ nguyên)
         function addOrder() {
+            // ... (Giữ nguyên logic addOrder) ...
             const ordersContainer = document.getElementById("orders");
 
             // Giới hạn số lượng loại đơn
@@ -287,7 +513,7 @@
 
                 <div class="grid grid-cols-1 gap-4 mb-4">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Số đơn gộp (Số lượng khách đặt):</label>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Số đơn gộp:</label>
                         <input type="number" class="numOrder w-full p-2 border border-gray-300 rounded-lg" value="1" min="1">
                     </div>
                 </div>
@@ -307,12 +533,11 @@
             addProduct(orderIndex);
             orderIndex++;
         }
-
         function removeOrder(i) {
             document.getElementById(`order_${i}`).remove();
         }
-
         function addProduct(orderId) {
+            // ... (Giữ nguyên logic addProduct) ...
             const orderDiv = document.getElementById(`order_${orderId}`);
             const productList = orderDiv.querySelector(".product-list");
 
@@ -322,33 +547,31 @@
             }
 
             const row = document.createElement("div");
-            row.className = "product-row flex items-center space-x-2";
+            row.className = "product-row flex items-center";
 
-            row.innerHTML = `
-                ${productDropdownHTML()}
-                <input type="number" class="productQty p-2 border border-gray-300 rounded-lg w-20 text-center" placeholder="SL" value="1" min="1">
-                <button class="btn-action bg-red-400 text-white w-8 h-8 flex items-center justify-center rounded-full text-xs font-bold hover:bg-red-500"
+            row.innerHTML = `${productDropdownHTML()}
+                <input type="number" class="productQty p-2 border border-gray-300 rounded-lg w-1/4 max-w-[5rem] text-center flex-shrink-0" placeholder="SL" value="1" min="1">
+                <button class="btn-action bg-red-400 text-white w-8 h-8 flex items-center justify-center rounded-full text-xs font-bold hover:bg-red-500 "
                         onclick="this.parentElement.remove()">
                     &times;
-                </button>
-            `;
+                </button>`;
             productList.appendChild(row);
         }
 
-
-        // --- HÀM XỬ LÝ DATA VÀ XÁC NHẬN ---
-
-        // Hàm kiểm tra và lấy dữ liệu đơn hàng
+        // --- HÀM XỬ LÝ DATA VÀ XÁC NHẬN --- (Giữ nguyên)
         function getOrderData() {
-            const customerInput = document.getElementById("customer");
-            const customer = customerInput.value.trim();
+            // ... (Giữ nguyên logic getOrderData) ...
+            // const customerInput = document.getElementById("customer");
+            // const customer = customerInput.value.trim();
             const delivery = document.getElementById("delivery").value;
 
-            if (!customer) {
-                showMessage("Lỗi", "Vui lòng nhập số điện thoại khách hàng!");
-                customerInput.focus();
-                return null;
-            }
+            const customer = CURRENT_USER_PHONE; // Lấy SĐT khách từ người dùng đã đăng nhập
+
+            // if (!customer) {
+            //     showMessage("Lỗi", "Vui lòng nhập số điện thoại khách hàng!");
+            //     customerInput.focus();
+            //     return null;
+            // }
 
             const allOrders = [];
             let hasValidOrder = false;
@@ -399,10 +622,14 @@
                 shippingFileName: fileName, // File name
             };
         }
-
-
-        // Hàm chuẩn bị và hiển thị Modal Xác Nhận
         function prepareAndShowConfirmation() {
+            // ... (Thêm kiểm tra Đăng nhập)
+            if (!IS_LOGGED_IN) {
+                showMessage("Lỗi truy cập", "Vui lòng đăng nhập trước khi gửi đơn hàng.");
+                showLoginModal();
+                return;
+            }
+
             const data = getOrderData();
             if (!data) return; // Dừng nếu dữ liệu không hợp lệ
 
@@ -410,30 +637,25 @@
             let html = '';
 
             // 1. Thông tin chung
-            html += `
-                <div class="p-3 bg-gray-100 rounded-lg shadow-inner">
-                    <p class="font-bold text-base mb-1 text-gray-800">Thông tin chung:</p>
-                    <p><strong>Số điện thoại:</strong> <span class="text-blue-600">${data.customer}</span></p>
-                    <p><strong>Nguồn đơn:</strong> ${data.delivery}</p>
-                    <p><strong>File Vận Đơn:</strong> <span class="${data.shippingFileName ? 'text-green-600' : 'text-red-500'} font-medium">${data.shippingFileName || 'Không có file đính kèm'}</span></p>
-                </div>
-            `;
+            html += `<div class="p-3 bg-gray-100 rounded-lg shadow-inner">
+                <p class="font-bold text-base mb-1 text-gray-800">Thông tin chung:</p>
+                <p><strong>Đơn vị gửi:</strong> <span class="text-green-600">${CURRENT_USER}</span></p>
+                <p><strong>SĐT Khách:</strong> <span class="text-blue-600">${data.customer}</span></p>
+                <p><strong>Nguồn đơn:</strong> ${data.delivery}</p>
+                <p><strong>File Vận Đơn:</strong> <span class="${data.shippingFileName ? 'text-green-600' : 'text-red-500'} font-medium">${data.shippingFileName || 'Không có file đính kèm'}</span></p>
+                </div>`;
 
             // 2. Chi tiết các loại đơn
             html += '<p class="font-bold text-base mt-4 mb-2 text-gray-800">Chi tiết các Loại Đơn:</p>';
             data.orders.forEach((order, index) => {
-                html += `
-                    <div class="p-3 border border-gray-200 rounded-lg bg-white shadow-sm">
-                        <p class="font-semibold text-base text-purple-700">📌 Loại đơn ${index + 1} (Số đơn gộp: ${order.numOrder})</p>
-                        <ul class="list-disc pl-5 mt-2 space-y-1">
-                `;
+                html += `<div class="p-3 border border-gray-200 rounded-lg bg-white shadow-sm">
+                    <p class="font-semibold text-base text-purple-700">📌 Loại đơn ${index + 1} (Số đơn gộp: ${order.numOrder})</p>
+                        <ul class="list-disc pl-5 mt-2 space-y-1">`;
                 order.products.forEach(product => {
                     html += `<li class="text-sm"><strong>${product.name}</strong>: x${product.qty}</li>`;
                 });
-                html += `
-                        </ul>
-                    </div>
-                `;
+                html += `</ul>
+                    </div>`;
             });
 
             confirmationContent.innerHTML = html;
@@ -441,28 +663,27 @@
             document.getElementById('confirmation-modal').classList.remove('hidden');
         }
 
-
-        // Hàm gửi đơn hàng thực tế
         function submitAll() {
+            // ... (Thêm trường action: "submitOrder" và user)
             const data = getOrderData();
             if (!data) {
                 closeModal('confirmation-modal');
                 return;
             }
 
-            // Hiển thị trạng thái đang gửi và vô hiệu hóa nút
             const confirmButton = document.getElementById('confirm-send-button');
             confirmButton.innerHTML = 'Đang Gửi...';
             confirmButton.disabled = true;
-            closeModal('confirmation-modal'); // Đóng modal xác nhận để tránh người dùng thao tác
+            closeModal('confirmation-modal');
 
-            // Chuẩn bị dữ liệu gửi đi (giữ nguyên cấu trúc JSON)
-            // Bao gồm cả file Base64 và tên file
+            // THAY ĐỔI QUAN TRỌNG: Thêm trường action và user
             const dataToSend = {
+                action: "submitOrder", // Action mới cho Apps Script
+                user: CURRENT_USER_PHONE, // SĐT của người dùng đã đăng nhập
+
                 customer: data.customer,
                 delivery: data.delivery,
                 orders: data.orders,
-                // Dữ liệu file
                 shippingFile: data.shippingFile,
                 shippingFileName: data.shippingFileName
             };
@@ -480,7 +701,6 @@
                 .then(res => {
                     if (res.status === "success") {
                         showMessage("Thành công", "Đơn hàng đã được gửi thành công!");
-                        // Đặt timeout ngắn để người dùng kịp thấy thông báo trước khi reload
                         setTimeout(() => location.reload(), 1500);
                     } else {
                         showMessage("Lỗi Gửi Đơn", res.message || "Đã xảy ra lỗi không xác định từ máy chủ.");
@@ -491,15 +711,17 @@
                     showMessage("Lỗi Gửi Đơn", "Không thể kết nối đến máy chủ: " + err.message);
                 })
                 .finally(() => {
-                    // Luôn khôi phục nút sau khi hoàn thành (kể cả lỗi)
                     confirmButton.innerHTML = 'Xác Nhận và Gửi Đơn';
                     confirmButton.disabled = false;
                 });
         }
 
-        // Gọi hàm addOrder() để tạo loại đơn đầu tiên khi trang tải xong
+        // --- KHỞI TẠO ---
         window.onload = function () {
+            // Vẫn tạo loại đơn đầu tiên
             addOrder();
+            // Khởi tạo trạng thái đăng nhập (mặc định là chưa đăng nhập)
+            updateAuthStatus();
         };
 
     </script>
