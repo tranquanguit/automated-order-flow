@@ -1,0 +1,34 @@
+<!-- views/login.html -->
+<section class="panel card">
+    <h2 class="title">🔐 Đăng Nhập</h2>
+
+    <form id="login-form" class="form">
+        <div class="form-row">
+            <label class="label">Số điện thoại:</label>
+            <input id="login-phone" class="input" type="tel" placeholder="Nhập số điện thoại" required />
+        </div>
+
+        <div class="form-row">
+            <label class="label">Mật khẩu:</label>
+            <input id="login-password" class="input" type="password" placeholder="Nhập mật khẩu" required />
+        </div>
+
+        <div class="form-row">
+            <button type="submit" id="login-submit-btn" class="btn-action btn-primary" style="width:100%">Đăng Nhập</button>
+        </div>
+
+        <div class="center" style="margin-top:12px">
+            <p class="small">
+                <a href="#change-password" id="link-change-password" class="link">Đổi mật khẩu?</a>
+            </p>
+        </div>
+    </form>
+</section>
+
+<script>
+    // wiring: clicking change password link should navigate via main router
+    document.getElementById('link-change-password').addEventListener('click', (e) => {
+        e.preventDefault();
+        if (window.navigateTo) window.navigateTo('change-password');
+    });
+</script>

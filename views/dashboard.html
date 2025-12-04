@@ -1,0 +1,23 @@
+<!-- views/dashboard.html -->
+<section class="panel card">
+    <h2 class="title">📋 Quản Lý Đơn Hàng</h2>
+
+    <div id="dashboard-orders" class="dashboard-list">
+        <!-- orders will be injected by orders.loadDashboard() -->
+    </div>
+
+    <div class="mt action-bar">
+        <button id="back-to-create" class="btn-action btn-primary">➕ Tạo Đơn Mới</button>
+    </div>
+
+    <script>
+        document.getElementById('back-to-create').addEventListener('click', (e) => {
+            e.preventDefault();
+            if (window.navigateTo) {
+                window.navigateTo('order-form');
+            } else {
+                console.error('navigateTo function not available');
+            }
+        });
+    </script>
+</section>

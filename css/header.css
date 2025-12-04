@@ -1,0 +1,45 @@
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0
+}
+
+.header-inner {
+    display: flex;
+    gap: 16px;
+    align-items: center
+}
+
+.app-title {
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--primary)
+}
+
+.auth-area {
+    display: flex;
+    gap: 12px;
+    align-items: center
+}
+
+.user-info {
+    display: flex;
+    gap: 8px;
+    align-items: center
+}
+
+.user-phone {
+    font-weight: 600;
+    color: #0f172a
+}
+
+.user-greet {
+    font-size: 13px;
+    color: var(--muted)
+}
+
+.logo {
+    height: 40px;
+    width: auto
+}

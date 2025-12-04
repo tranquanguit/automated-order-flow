@@ -1,0 +1,29 @@
+.dashboard-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px
+}
+
+.dashboard-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px
+}
+
+.dashboard-item {
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--white);
+    border: 1px solid var(--card-border)
+}
+
+.dashboard-item h4 {
+    margin: 0 0 8px 0
+}
+
+.summary-block {
+    display: flex;
+    gap: 12px;
+    align-items: center
+}

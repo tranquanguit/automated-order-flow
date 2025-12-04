@@ -1,0 +1,34 @@
+@media (max-width:768px) {
+    .dashboard-list {
+        grid-template-columns: 1fr
+    }
+
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start
+    }
+
+    .container {
+        padding: 0 12px
+    }
+}
+
+@media (max-width:480px) {
+    .app-title {
+        font-size: 16px
+    }
+
+    .btn {
+        padding: 8px
+    }
+
+    .product-row {
+        flex-direction: column;
+        align-items: stretch
+    }
+}
+
+.focus-outline:focus {
+    outline: 3px solid rgba(37, 99, 235, 0.12);
+    outline-offset: 2px
+}

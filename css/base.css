@@ -1,0 +1,50 @@
+:root{
+  --bg:#f8fafc;
+  --white:#ffffff;
+  --muted:#6b7280;
+  --primary:#2563eb;
+  --blue-50:#eff6ff;
+  --yellow-50:#fffbeb;
+  --green-500:#10b981;
+  --red-500:#ef4444;
+  --card-border:#e6edf7;
+  --shadow: 0 10px 30px rgba(2,6,23,0.06);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+  --transition: all 0.2s ease;
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  padding:0.5rem;
+  background:var(--bg);
+  min-height:100vh;
+  color:#111827;
+  font-size:14px;
+  line-height:1.5;
+  font-family:inherit;
+}
+
+.container{
+  max-width:960px;
+  margin:0 auto;
+}
+
+.app-container{
+  min-height:calc(100vh - 200px);
+}
+
+.card{
+  background:var(--white);
+  border-radius:14px;
+  padding:18px;
+  box-shadow:var(--shadow);
+  border:1px solid #eef2f7;
+  transition:var(--transition);
+}
+
+.card:hover{
+  box-shadow:0 15px 40px rgba(2,6,23,0.1);
+}

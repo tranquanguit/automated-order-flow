@@ -1,0 +1,32 @@
+<!-- views/order-form.html -->
+<section class="panel card">
+    <h2 class="title">📦 Tạo Đơn Hàng</h2>
+
+    <div class="panel panel-blue">
+        <label class="label">Nguồn đơn:</label>
+        <select id="delivery" class="select">
+            <option value="Shopee">Shopee</option>
+            <option value="TikTok">TikTok</option>
+            <option value="Lazada">Lazada</option>
+            <option value="Khác">Khác</option>
+        </select>
+    </div>
+
+    <div class="panel panel-yellow">
+        <label class="label">Đính kèm File Mã Vận Đơn (Tối đa 10MB):</label>
+        <input id="shipping-file" type="file" accept=".jpg,.jpeg,.png,.pdf,.xls,.xlsx" class="hidden">
+        <label for="shipping-file" class="custom-file-upload">🔗 Chọn File Mã Vận Đơn</label>
+        <p id="file-name-display" class="file-name"></p>
+        <!-- <p class="note">Tối đa 10MB. Hỗ trợ: JPG, PNG, PDF, XLS, XLSX</p> -->
+    </div>
+
+    <div id="orders" style="margin-top:8px"></div>
+
+    <div class="mt">
+        <button id="add-order-btn" class="btn-action btn-add-order" style="width:100%">➕ Thêm Loại Đơn</button>
+    </div>
+
+    <div class="action-bar">
+        <button id="prepare-confirm-btn" class="btn-action btn-send">📤 Gửi Đơn Hàng</button>
+    </div>
+</section>

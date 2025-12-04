@@ -1,0 +1,66 @@
+.modal {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    display: none; /* hidden by default; JS toggles .flex or .hidden */
+    align-items: center;
+    justify-content: center;
+    background: rgba(2, 6, 23, 0.35);
+    padding: 20px;
+    z-index: 999;
+}
+
+/* show modal when JS adds the `flex` class (keeps original toggle behavior) */
+.modal.flex{
+    display:flex;
+}
+
+/* helper used by inline onclicks that add 'hidden' */
+.modal.hidden{display:none!important}
+
+.modal-panel {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 16px;
+    max-width: 680px;
+    width: 100%;
+    box-shadow: var(--shadow)
+}
+
+.modal-title {
+    font-weight: 700;
+    margin-bottom: 8px
+}
+
+.modal-message {
+    color: var(--muted);
+    margin-bottom: 12px
+}
+
+.modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end
+}
+
+.modal .large {
+    max-width: 900px
+}
+
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+.view-page {
+    animation: pageIn .18s cubic-bezier(.2, .9, .3, 1)
+}
